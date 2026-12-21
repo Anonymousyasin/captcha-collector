@@ -18,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
 
     private EditText targetInput;
     private EditText passwordInput;
+    private EditText solverKeyInput;
     private TextView datasetLabel;
 
     @Override
@@ -27,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
 
         targetInput = findViewById(R.id.targetInput);
         passwordInput = findViewById(R.id.passwordInput);
+        solverKeyInput = findViewById(R.id.solverKeyInput);
         datasetLabel = findViewById(R.id.datasetLabel);
 
         Button startButton = findViewById(R.id.startButton);
@@ -68,6 +70,8 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, CollectorActivity.class);
         intent.putExtra(CollectorActivity.EXTRA_TARGET, target);
         intent.putExtra(CollectorActivity.EXTRA_PASSWORD, password);
+        intent.putExtra(CollectorActivity.EXTRA_SOLVER_KEY,
+                solverKeyInput.getText().toString().trim());
         startActivity(intent);
     }
 

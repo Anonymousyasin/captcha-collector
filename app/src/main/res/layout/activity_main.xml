@@ -57,6 +57,16 @@
             android:textColor="@color/fg"
             android:textColorHint="@color/fg_dim" />
 
+        <EditText
+            android:id="@+id/solverKeyInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/hint_solver_key"
+            android:inputType="text"
+            android:textColor="@color/fg"
+            android:textColorHint="@color/fg_dim" />
+
         <Button
             android:id="@+id/startButton"
             android:layout_width="match_parent"

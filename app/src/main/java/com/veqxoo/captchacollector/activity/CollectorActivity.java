@@ -24,6 +24,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.veqxoo.captchacollector.R;
 import com.veqxoo.captchacollector.dataset.DatasetStore;
 import com.veqxoo.captchacollector.web.CaptchaDetector;
+import com.veqxoo.captchacollector.web.CaptchaSolver;
 import com.veqxoo.captchacollector.web.FacebookFlow;
 import com.veqxoo.captchacollector.web.TempMail;
 
@@ -45,6 +46,7 @@ public class CollectorActivity extends AppCompatActivity {
     private static final String TAG = "CollectorActivity";
     public static final String EXTRA_TARGET = "target";
     public static final String EXTRA_PASSWORD = "password";
+    public static final String EXTRA_SOLVER_KEY = "solver_key";
 
     private static final String[] FIRST_NAMES = {
             "Aiden", "Maya", "Noah", "Zara", "Liam", "Chloe", "Ethan", "Aisha",
@@ -68,6 +70,8 @@ public class CollectorActivity extends AppCompatActivity {
 
     private int target = 100;
     private String password = "TempPass123!";
+    private String solverKey = "";
+    private int solveAttempts = 0;
     private int created = 0;
     private int attempts = 0;
     private boolean running = false;
@@ -88,6 +92,10 @@ public class CollectorActivity extends AppCompatActivity {
         password = getIntent().getStringExtra(EXTRA_PASSWORD);
         if (password == null || password.isEmpty()) {
             password = "TempPass123!";
+        }
+        solverKey = getIntent().getStringExtra(EXTRA_SOLVER_KEY);
+        if (solverKey == null) {
+            solverKey = "";
         }
 
         webView = findViewById(R.id.collectorWebView);
@@ -148,8 +156,11 @@ public class CollectorActivity extends AppCompatActivity {
         flow = null;
         waitingForHuman = false;
         filledThisPage = false;
+        solveAttempts = 0;
         currentCaptchaType = "";
         currentSitekey = "";
+        CookieManager.getInstance().removeAllCookies(null);
+        CookieManager.getInstance().flush();
         statusLabel.setText(R.string.status_creating_inbox);
         updateProgress();
         mailExecutor.execute(() -> {
@@ -217,17 +228,43 @@ public class CollectorActivity extends AppCompatActivity {
         if (waitingForHuman) {
             return;
         }
-        waitingForHuman = true;
         CaptchaDetector.detect(webView, (type, sitekey) -> {
             currentCaptchaType = type;
             currentSitekey = sitekey;
             Log.d(TAG, "captcha type=" + type + " sitekey=" + sitekey);
+            if (!solverKey.isEmpty() && !sitekey.isEmpty()
+                    && solveAttempts < 3 && !"arkose".equals(type)) {
+                autoSolve();
+                return;
+            }
+            waitingForHuman = true;
             statusLabel.setText(getString(R.string.status_captcha_wall, type));
             solutionInput.setText("");
             solutionInput.setVisibility(View.VISIBLE);
             solvedButton.setVisibility(View.VISIBLE);
             skipButton.setVisibility(View.VISIBLE);
         });
+    }
+
+    private void autoSolve() {
+        solveAttempts++;
+        statusLabel.setText(getString(R.string.status_auto_solving, solveAttempts));
+        final String url = webView.getUrl();
+        final String type = currentCaptchaType;
+        final String sitekey = currentSitekey;
+        new Thread(() -> CaptchaSolver.solve(solverKey, type, url, sitekey, token ->
+                main.post(() -> {
+                    if (token == null || token.isEmpty()) {
+                        statusLabel.setText(R.string.status_auto_solve_failed);
+                        // fall back to dj after the solver dries up
+                        onCaptchaWall();
+                        return;
+                    }
+                    webView.evaluateJavascript(CaptchaSolver.injectJs(token), ignored -> {
+                        statusLabel.setText(R.string.status_verifying);
+                        main.postDelayed(() -> classify(webView.getUrl()), 3000);
+                    });
+                }))).start();
     }
 
     private void hideHumanPrompt() {

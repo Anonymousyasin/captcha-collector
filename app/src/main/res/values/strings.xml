@@ -5,6 +5,7 @@
 
     <string name="hint_target">How many accounts to attempt</string>
     <string name="hint_password">Account password</string>
+    <string name="hint_solver_key">CapSolver key (optional - empty means you solve captchas)</string>
     <string name="hint_solution">Paste the captcha solution token you entered</string>
 
     <string name="action_start">Start collecting</string>
@@ -24,6 +25,8 @@
     <string name="status_loading_signup">Loading Facebook signup…</string>
     <string name="status_filled">Filled %1$d fields, submitting…</string>
     <string name="status_captcha_wall">Captcha wall (%1$s) — solve it in the page, then press I solved it</string>
+    <string name="status_auto_solving">Auto-solving captcha (attempt %1$d)…</string>
+    <string name="status_auto_solve_failed">Auto-solve failed — solve it yourself</string>
     <string name="status_verifying">Verifying solution…</string>
     <string name="status_waiting_code">Waiting for email code…</string>
     <string name="status_code_timeout">No code arrived, moving on</string>
