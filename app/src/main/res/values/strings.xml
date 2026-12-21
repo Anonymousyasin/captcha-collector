@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Captcha Collector</string>
+    <string name="subtitle">Facebook captcha dataset builder</string>
+
+    <string name="hint_target">How many accounts to attempt</string>
+    <string name="hint_password">Account password</string>
+    <string name="hint_solution">Paste the captcha solution token you entered</string>
+
+    <string name="action_start">Start collecting</string>
+    <string name="action_export">Export dataset to root storage</string>
+    <string name="action_clear">Clear dataset</string>
+    <string name="action_solved">I solved it</string>
+    <string name="action_skip">Skip account</string>
+
+    <string name="dataset_count">Dataset entries: %1$d</string>
+    <string name="dataset_cleared">Dataset cleared</string>
+    <string name="dataset_exported">Exported to %1$s</string>
+    <string name="dataset_export_failed">Export failed</string>
+    <string name="progress_format">%1$d created · %2$d attempts · target %3$d</string>
+
+    <string name="status_creating_inbox">Creating disposable inbox…</string>
+    <string name="status_inbox_failed">Inbox creation failed, retrying…</string>
+    <string name="status_loading_signup">Loading Facebook signup…</string>
+    <string name="status_filled">Filled %1$d fields, submitting…</string>
+    <string name="status_captcha_wall">Captcha wall (%1$s) — solve it in the page, then press I solved it</string>
+    <string name="status_verifying">Verifying solution…</string>
+    <string name="status_waiting_code">Waiting for email code…</string>
+    <string name="status_code_timeout">No code arrived, moving on</string>
+    <string name="status_entered_code">Entered code %1$s</string>
+    <string name="status_account_created">Account created</string>
+    <string name="status_checkpoint">Checkpoint hit, moving on</string>
+    <string name="status_batch_exported">%1$d entries · exported dataset to root storage</string>
+    <string name="status_done">Run finished: %1$d created in %2$d attempts</string>
+
+    <string name="notification_collecting">Collecting captcha dataset</string>
+</resources>
